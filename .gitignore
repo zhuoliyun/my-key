@@ -1,0 +1,9 @@
+# 忽略 data_utils 目录下的 "查询结果" 文件夹
+data_utils/查询结果/
+
+# 忽略 data_utils/data_utils 目录下的 "查询结果" 文件夹
+# 注意：如果 "data_utils/data_utils" 是一个实际存在的路径结构
+data_utils/data_utils/查询结果/
+
+# 忽略 X 目录下的 "data" 文件夹
+X/data/
