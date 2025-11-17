@@ -90,5 +90,5 @@ if __name__ == "__main__":
 
 
     keyword = "胖猫"
-    file_path = f"data_utils/查询结果/posts/{keyword}.json"
+    file_path = f"data_utils\查询结果\posts\推特\{keyword}_推特.json"
     supplement_posts_file(file_path)

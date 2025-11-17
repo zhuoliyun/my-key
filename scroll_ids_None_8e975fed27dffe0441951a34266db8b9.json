@@ -1,0 +1,1 @@
+{"scroll_id": "FGluY2x1ZGVfY29udGV4dF91dWlkDXF1ZXJ5QW5kRmV0Y2gBFmZKdG5tTjB4UnI2OXB0UHBIclZvUkEAAAAAAAF7YhYwa2tFek05V1NQS3ZyU1d6V2h3UjFn", "query_body": "{\"query\": {\"bool\": {\"should\": [{\"match_phrase\": {\"content\": \"\\u80d6\\u732b\"}}], \"minimum_should_match\": 1}}}", "scroll_total": 481}

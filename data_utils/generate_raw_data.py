@@ -123,8 +123,8 @@ def save_to_json(data: List[Dict[str, Any]], filename: str) -> None:
 
 if __name__ == '__main__':
     # 配置时间参数
-    start_time = datetime.datetime(2024, 9, 2, 0, 0)
-    end_time = datetime.datetime(2024, 9, 8, 22, 0)
+    start_time = datetime.datetime(2025, 1, 1, 0, 0)
+    end_time = datetime.datetime(2025, 5, 10, 10, 0)
 
     delta = datetime.timedelta(minutes=60)
     keywords = "胖猫"

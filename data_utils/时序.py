@@ -25,7 +25,7 @@ class RobustTimelineGenerator:
         cleaned = post.copy()
         
         # 强制转换ID字段为字符串
-        for id_field in ['id', 'post_id', 'tweet_id', 'user_id_str']:
+        for id_field in ['id', 'id', 'tweet_id', 'user_id_str']:
             if id_field in cleaned:
                 cleaned[id_field] = str(cleaned[id_field])
         
@@ -96,14 +96,14 @@ class RobustTimelineGenerator:
         try:
             post = self._clean_post(post)
             
-            if not all(k in post for k in ['post_id', 'created_ts', 'user_id_str', 'text']):
+            if not all(k in post for k in ['id', 'created_ts', 'user_id_str', 'text']):
                 return None
                 
             created_dt = datetime.fromtimestamp(post['created_ts'])
             lifetime = self._calc_lifetime(post)
             
             timeline = {
-                'post_id': post['post_id'],
+                'id': post['id'],
                 'user_id_str': post['user_id_str'],
                 'created_hour': created_dt.isoformat() + 'Z',
                 'text': post['text'],
@@ -136,7 +136,7 @@ class RobustTimelineGenerator:
         try:
             created_dt = datetime.fromtimestamp(int(post.get('created_ts', datetime.now().timestamp())))
             return {
-                'post_id': str(post.get('id', 'unknown')),
+                'id': str(post.get('id', 'unknown')),
                 'user_id_str': str(post.get('user_id_str', 'unknown')),
                 'created_hour': created_dt.isoformat() + 'Z',
                 'text': post.get('text', ''),
@@ -170,7 +170,7 @@ class RobustTimelineGenerator:
                 
             # 保存单个帖子文件
             try:
-                with open(f"{self.single_dir}/post_{timeline['post_id']}.json", 'w', encoding='utf-8') as f:
+                with open(f"{self.single_dir}/post_{timeline['id']}.json", 'w', encoding='utf-8') as f:
                     json.dump(timeline, f, ensure_ascii=False, indent=2)
             except:
                 failed += 1
@@ -181,7 +181,7 @@ class RobustTimelineGenerator:
                 hour_key = metric['timestamp'][:13].replace('T', '-')
                 hourly_slices[hour_key].append({
                     **{k: timeline[k] for k in [
-                        'post_id', 'user_id_str', 'created_hour', 'text',
+                        'id', 'user_id_str', 'created_hour', 'text',
                         'place', 'age', 'sex', 'work', 'edu', 'user_type',
                         'interest', 'emotions'
                     ] if k in timeline},
@@ -206,8 +206,8 @@ class RobustTimelineGenerator:
 if __name__ == '__main__':
     processor = RobustTimelineGenerator()
     keyword = "胖猫"
-    input_path = f"data_utils/查询结果/posts/{keyword}.json"
-    
+    input_path = f"data_utils\查询结果\posts\推特\{keyword}_推特.json"
+
     if os.path.exists(input_path):
         processor.process_file(input_path)
     else:

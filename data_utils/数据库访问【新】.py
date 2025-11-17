@@ -175,8 +175,8 @@ if __name__=="__main__":
 
     
     es_client = ES()
-    mode = 0 # 运行模式[0, 1, 2, 3]，具体见下面注释
-    keywords = "胖猫"
+    mode = 1 # 运行模式[0, 1, 2, 3]，具体见下面注释
+    keywords = "胖猫" # 关键词
     if mode == 0:
         # 调用函数删除文件
         delete_scroll_files()
@@ -202,7 +202,6 @@ if __name__=="__main__":
         task=search
         data_generator = es_client.get_all_data(index=task['index_name'], search=task["search"])
     elif mode == 1:
-            # 调用函数删除文件
         delete_scroll_files()
 
         ## 根据采集的结果数据text中的内容匹配
@@ -215,7 +214,7 @@ if __name__=="__main__":
                     }
                 }
             },
-            "index_name" : "202*-**-tweets-part-0*"
+            "index_name" : "2025-**-tweets-part-0*"
         }
         task=search
         data_generator = es_client.get_all_data(index=task['index_name'], search=task["search"])
